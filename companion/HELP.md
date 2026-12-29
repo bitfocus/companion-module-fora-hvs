@@ -1,37 +1,34 @@
-# For.A Hanabi Video Switcher Companion Module
+# FOR-A Hanabi video switchers
 
-This module allows for control of a [For.A Hanabi Video Switcher](https://www.for-a.com/products/professional/switcher_p.html) video switcher using the undocumented websocket protocol. The official way to remote control these devices is to use the `BVS-3000/DVS` or `GVG-100` protocols over the serial port.
+Controls FOR-A HVS video switchers over the network, with the same undocumented protocol as their web interface. A software update of the switcher can therefore break this module.
 
-Because we are using an undocumented protocol, it is possible that a software update from For.A could introduce breaking changes.
+## Configuration
 
-## Supported Models
+- **Model**
+  - **HVS 100/110**
+  - **HVS 390**: both MEs
+  - **HVS 2000**
+- **Address**: the IP address or hostname of the switcher.
 
-This module has been tested on the following switcher models. If you would like support for a model not in this list, please [open an issue](https://github.com/bitfocus/companion-module-fora-hvs/issues).
+The module connects again by itself when the connection is lost.
 
-- HVS 100/110
-- HVS 2000
-- HVS 390 (ME1 and ME2)
+## Actions
 
-## Current Features
+- **Set ME** and **Set AUX**: choose the source of an ME or AUX
+- **Transition ME** and **Transition Key**: cut or auto
+- **Recall Event**: not on the HVS 2000
+- **Recall Macro**
+- **Set MELite**, **Transition MELite** and **Transition Flex Key**: HVS 2000 only
+- **Reboot Switcher**: not on the HVS 2000. The module connects again after two minutes.
+- **Reconnect**
+- **Send Custom Command**: the switcher may drop the connection when it does not understand the command.
 
-- All Models
-  - Change ME sources
-  - Change AUX sources
-  - Cut & Auto transitions (ME and MELite)
-  - Cut & Auto transitions (KEY, DSK, and FlexKey)
-  - Recall/playback macros by id #
-  - Reboot the switcher
-  - Send the switcher a custom command (**Note**: If you send something the switcher doesnt understand, it may drop the connection.)
-  - Variables for _Key On Air_ and _Last Recalled Event_
-- HVS 100/110 Only
-  - Recall events by id #
-- HVS2000 Only
-  - Change MELite sources
+## Variables
 
-## Planned / Coming Soon
+The values are filled in once the switcher reports them.
 
-- Pull source names from the switcher
-- Better disconnect detection
-- **Feedbacks**
-  - Tally (PVW / PGM / Clear)
-  - Key status (ON AIR / CLEAR)
+- `event_recall`: the last recalled event. On the HVS 2000 these are `global_event_recall` and `me_1_event_recall`, and the same for the other MEs.
+- `me_1_key_1`: whether the key is on air (on or off), and the same for the other MEs and keys. On the HVS 100/110, keys 3 and 4 are DSK 1 and 2.
+- `flex_key_1` to `flex_key_4`: HVS 2000 only
+- `me_1_pgm_a` and `me_1_prv_b`: number of the program and preview source, on the HVS 100/110 and HVS 390
+- `me_1_key_1_dve`: whether the DVE of the key is on, HVS 390 only

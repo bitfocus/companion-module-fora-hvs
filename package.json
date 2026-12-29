@@ -1,11 +1,16 @@
 {
 	"name": "fora-hvs",
 	"version": "2.0.0",
-	"main": "index.js",
+	"main": "src/main.js",
+	"type": "module",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"format": "prettier -w .",
+		"package": "companion-module-build",
+		"test": "node --test"
 	},
+	"author": "Michael Allen <michael.allen@barefootchurch.com>",
 	"license": "MIT",
+	"homepage": "https://github.com/bitfocus/companion-module-fora-hvs#readme",
 	"bugs": {
 		"url": "https://github.com/bitfocus/companion-module-fora-hvs/issues"
 	},
@@ -13,13 +18,20 @@
 		"type": "git",
 		"url": "git+https://github.com/bitfocus/companion-module-fora-hvs.git"
 	},
+	"engines": {
+		"node": "^26",
+		"yarn": "^4"
+	},
 	"dependencies": {
-		"@companion-module/base": "~1.4.3",
-		"node-fetch": "^2.6.0",
-		"websocket": "^1.0.34",
-		"ws": "^8.23.0"
+		"@companion-module/base": "~2.2.2"
 	},
 	"devDependencies": {
-		"@companion-module/tools": "^2.8.0"
-	}
+		"@companion-module/tools": "^3.2.2",
+		"prettier": "^3.9.9"
+	},
+	"prettier": "@companion-module/tools/.prettierrc.json",
+	"packageManager": "yarn@4.18.1",
+	"contributors": [
+		"Matt Hammond <matth@woosternaz.org>"
+	]
 }
