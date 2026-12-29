@@ -1,15 +1,10 @@
 {
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
 	"id": "fora-hvs",
 	"name": "fora-hvs",
-	"shortname": "fora-hvs",
-	"description": "For.A Hanabi Video Switcher module for Companion.",
-	"manufacturer": "For.A",
-	"products": [
-		"Hanabi Video Switchers"
-	],
-	"keywords": [
-		"Video"
-	],
+	"shortname": "HVS",
+	"description": "Controls FOR-A Hanabi video switchers",
 	"version": "0.0.0",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-fora-hvs.git",
@@ -25,10 +20,13 @@
 		}
 	],
 	"runtime": {
-		"type": "node22",
+		"type": "node26",
 		"api": "nodejs-ipc",
 		"apiVersion": "0.0.0",
-		"entrypoint": "../index.js"
+		"entrypoint": "../src/main.js"
 	},
-	"legacyIds": []
+	"legacyIds": [],
+	"manufacturer": "FOR-A",
+	"products": ["HVS-100", "HVS-110", "HVS-390", "HVS-2000"],
+	"keywords": ["Video", "Switcher", "Hanabi"]
 }
